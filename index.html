@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Sonaa</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffd6e7,#ffeef5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  overflow:hidden;
+  text-align:center;
+}
+
+.card {
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  max-width:800px;
+  width:92%;
+}
+
+h1 { color:#e91e63; }
+
+.hidden { display:none; }
+
+input {
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  width:80%;
+  margin-top:10px;
+}
+
+button {
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#e91e63;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.gallery img, video {
+  width:48%;
+  margin:1%;
+  border-radius:12px;
+}
+
+.heart {
+  position:fixed;
+  top:-10px;
+  animation: fall linear infinite;
+  color:#ff4d88;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="passwordScreen">
+  <h1>Enter Our Anniversary Date 💖</h1>
+  <input id="pass" placeholder="07/12/2025">
+  <br>
+  <button onclick="checkPass()">Unlock</button>
+</div>
+
+<div class="card hidden" id="quizScreen">
+  <h1>Little Love Quiz 🎮</h1>
+  <p id="question"></p>
+  <input id="answer">
+  <br>
+  <button onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="card hidden" id="finalScreen">
+  <h1>Happy Birthday, My Sonaa ❤️</h1>
+  <h2 id="countdown"></h2>
+
+  <p>
+    You are my happiness, my peace, my forever.<br>
+    Every heartbeat of mine whispers your name.<br>
+    Thank you for loving me the way you do. 💖
+  </p>
+
+  <h3>Our Beautiful Memories 📸</h3>
+  <div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+    <img src="photo4.jpg">
+    <img src="photo5.jpg">
+    <img src="photo6.jpg">
+    <img src="photo7.jpg">
+
+    <video controls muted src="video1.mp4"></video>
+    <video controls muted src="video2.mp4"></video>
+    <video controls muted src="video3.mp4"></video>
+  </div>
+
+  <h3>Secret Message Just for You 💌</h3>
+  <p>
+    No matter where life takes us,<br>
+    I promise to stand beside you forever.<br>
+    You are not just my love… you are my home. ❤️
+  </p>
+
+  <p><b>Forever yours,<br>Chonii Meri 💕</b></p>
+</div>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const correctPass = "07/12/2025";
+
+function checkPass() {
+  if (document.getElementById("pass").value === correctPass) {
+    passwordScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
+    showQuestion();
+  }
+}
+
+const quiz = [
+  ["What is my cutest nickname for you?", "sonaa"],
+  ["Who loves you the most?", "chonii"],
+  ["Our forever emotion?", "love"]
+];
+
+let i = 0;
+
+function showQuestion() {
+  question.innerText = quiz[i][0];
+}
+
+function nextQuestion() {
+  if (answer.value.toLowerCase().includes(quiz[i][1])) {
+    i++;
+    answer.value = "";
+    if (i >= quiz.length) {
+      quizScreen.classList.add("hidden");
+      finalScreen.classList.remove("hidden");
+      startCountdown();
+    } else showQuestion();
+  }
+}
+
+function startCountdown() {
+  const target = new Date("2026-02-27T00:00:00");
+  setInterval(() => {
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) {
+      countdown.innerText = "It's your special day!!! 🎂";
+      return;
+    }
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    countdown.innerText = d+"d "+h+"h "+m+"m "+s+"s";
+  }, 1000);
+}
+
+for (let j=0;j<25;j++){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(3+Math.random()*5)+"s";
+  heart.innerHTML="❤️";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
